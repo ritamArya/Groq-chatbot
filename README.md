@@ -8,6 +8,11 @@ A simple chatbot web app using Groq LLMs and Streamlit.
 * Conversation memory
 * Fast responses (Groq)
 
+## Live Demo
+
+Try the app here:
+https://groq-chatbot-s2xbmvzxqpnsac3qe3kxw8.streamlit.app/
+
 ## Setup
 
 ### 1. Clone the repository
