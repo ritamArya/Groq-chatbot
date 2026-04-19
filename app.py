@@ -12,10 +12,20 @@ client = Groq(api_key=api_key)
 st.set_page_config(page_title="Groq Chatbot", page_icon="🤖")
 st.title("Groq Chatbot")
 
+if st.button("Clear Chat"):
+    st.session_state.messages = [
+        {"role": "system", "content": "You are a helpful, concise assistant."}
+    ]
+    st.rerun()
+
 if "messages" not in st.session_state:
-    st.session_state.messages = []
+    st.session_state.messages = [
+        {"role": "system", "content": "You are a helpful, concise assistant."}
+    ]
 
 for message in st.session_state.messages:
+    if message["role"] == "system":
+        continue
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
